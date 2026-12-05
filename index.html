@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#252d34" />
+    <meta name="description" content="A private, local-first daily spending tracker." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>CurrencyCatcher</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <div class="brand"><span class="brand-mark">C</span><span>CurrencyCatcher</span></div>
+        <div class="header-actions">
+          <select class="language-select" id="language-select" aria-label="Language"><option value="en">EN</option><option value="sq">SQ</option></select>
+          <button class="settings-button" id="open-settings" aria-label="Open settings">⚙</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy"><p>Today</p><h1 id="today-total">€0.00</h1><span id="today-caption">Your spending in euros</span></div>
+          <div class="month-pill"><small>This month</small><strong id="month-total">€0.00</strong></div>
+        </section>
+
+        <section class="quick-add">
+          <h2>Quick add</h2>
+          <form id="purchase-form">
+            <div class="title-row">
+              <input id="purchase-title" aria-label="What did you buy?" placeholder="What did you buy?" required />
+              <select id="purchase-category" aria-label="Category">
+                <option value="Food">🍴 Food</option><option value="Transport">🚌 Transport</option>
+                <option value="Coffee">☕ Coffee</option><option value="Shopping">🛍 Shopping</option>
+                <option value="Bills">⚡ Bills</option><option value="Other">• Other</option>
+              </select>
+            </div>
+            <div class="amount-row">
+              <div class="amount-field"><input id="purchase-amount" aria-label="Amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required /><select id="purchase-currency" aria-label="Currency"><option value="MKD">MKD</option><option value="EUR">EUR</option></select></div>
+              <button class="add-button" type="submit">Add purchase <span>＋</span></button>
+            </div>
+            <input class="date-input" id="purchase-date" aria-label="Purchase date" type="date" />
+          </form>
+        </section>
+
+        <section class="activity">
+          <div class="activity-heading"><h2>Activity</h2><div class="filters" id="filters"></div></div>
+          <div class="purchase-list" id="purchase-list"></div>
+        </section>
+      </main>
+
+      <div class="backdrop" id="settings-backdrop" hidden>
+        <aside class="settings-panel">
+          <div class="panel-heading"><div><small>Preferences</small><h2>Settings</h2></div><button id="close-settings" aria-label="Close settings">×</button></div>
+          <label>Main currency<select id="main-currency"><option value="EUR">Euro (EUR)</option><option value="MKD">Denar (MKD)</option></select></label>
+          <label>Demo MKD → EUR rate<div class="rate-field"><span>1 EUR =</span><input id="exchange-rate" type="number" step="0.01" min="0.01" /><b>MKD</b></div></label>
+          <p class="rate-note">Static demo rate. Update it to match the rate you use.</p>
+          <p class="rate-note">Your purchases and settings are stored only in this browser on this device.</p>
+          <div class="back-tap-info"><strong>iPhone Back Tap</strong><small>Settings → Accessibility → Touch → Back Tap → Double Tap → Shortcuts → CurrencyCatcher Quick Add</small></div>
+          <button class="done-button" id="done-settings">Done</button>
+        </aside>
+      </div>
+      <div class="toast" id="toast" hidden>Purchase added ✓</div>
+    </div>
+    <footer class="author-credit"><small>Made by: Eros Halitaj</small></footer>
+    <script src="/src/app.js"></script>
+  </body>
+</html>
